@@ -15,3 +15,4 @@
 - Keep build products, raw IQ, credentials and private learning notes out of commits.
 - Use one focused change per commit. Review diffs and document test results and untested environments.
 - GitHub source and Notion copies are not automatically synchronized. Update version links when publishing.
+- AI-DLC (awslabs/aidlc-workflows) is documented in `docs/ai-dlc.md` but not installed here. Do not run `aidlc config` in this public repository without the owner's approval: it writes `.claude/`, `aidlc/` audit records and shared-file blocks that are meant to be committed.

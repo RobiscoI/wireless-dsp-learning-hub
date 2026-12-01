@@ -11,6 +11,7 @@ MATLAB으로 무선 신호처리의 원리를 확인하는 24주 트랙과, PC�
 | MATLAB 신호처리 | [`matlab/`](matlab/) | FFT·PSD·필터 → QPSK·OFDM → Beamforming·NR → Ray Tracing·ISAC (24주 · 72세션, 기준 MATLAB R2026b) | [matlab/README.md](matlab/README.md) |
 | PC·Jetson Edge DSP | [`jetson/`](jetson/) | PC IQ 생성 → LAN TCP → Jetson C++ FFT·PSD → PC·MATLAB 검증, 팀 SDR ICD v1.0 실습, 이후 FIR·MUSIC·스트리밍 (교재 00~10장) | [jetson/README.md](jetson/README.md) |
 | 학습 사이트 | [`dist/`](dist/) | 24주 로드맵·72세션 정적 사이트 | [아래](#학습-사이트-dist) |
+| AI 코딩 도구 작업법 | [`AGENTS.md`](AGENTS.md) · [`docs/ai-dlc.md`](docs/ai-dlc.md) | 에이전트 작업 지침, AI-DLC(awslabs/aidlc-workflows) 개요와 이 저장소에 적용할 때의 주의 | [docs/ai-dlc.md](docs/ai-dlc.md) |
 
 두 트랙은 서로 기다리지 않습니다. MATLAB만 있을 때는 `matlab/`로 시작하고, Jetson이 준비되면 `jetson/`의 00장부터 진행합니다.
 
@@ -31,6 +32,7 @@ wireless-dsp-learning-hub/
 │   ├── labs/sdrp/         SDR ICD v1.0 실습: python/ (모의 보드·클라이언트) · cpp/ (Jetson 수신기) · tests/
 │   ├── build/             (git 제외) g++ 산출물
 │   └── output/            (git 제외) 실행 결과
+├── docs/ai-dlc.md         AI-DLC(awslabs/aidlc-workflows) 개요 — 이 저장소에는 설치하지 않음
 ├── dist/  .openai/        학습 사이트와 배포 설정
 ├── .github/               Pull request · Issue 템플릿
 └── AGENTS.md              AI 에이전트 작업 지침
