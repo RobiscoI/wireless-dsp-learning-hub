@@ -12,6 +12,7 @@ PC가 만든 복소 IQ를 LAN(TCP)으로 Jetson Nano 2GB에 보내고, Jetson CP
 - 1단계 흐름·환경: [00 시작 안내](docs/edge-dsp/00-start-here.md) · [01 PC·Jetson·LAN 설치](docs/edge-dsp/01-system-setup.md) · [02 IQ·FFT·PSD](docs/edge-dsp/02-iq-fft-psd.md)
 - 2단계 구현·검증: [03 IQ 프로토콜](docs/edge-dsp/03-protocol.md) · [04 빌드·실행](docs/edge-dsp/04-build-run-code.md) · [05 검증·디버깅](docs/edge-dsp/05-validation-debug.md) · [06 Git·GitHub](docs/edge-dsp/06-git-github.md)
 - 3단계 심화: [07 FIR·공분산·MUSIC](docs/edge-dsp/07-advanced-dsp.md) · [08 스트리밍·성능](docs/edge-dsp/08-streaming-performance.md) · [09 24주 과정 연결](docs/edge-dsp/09-wireless-roadmap.md) · [10 프로젝트 지침](docs/edge-dsp/10-project-rules-sources.md)
+- ICD 실습(팀 SDR ICD v1.0): [labs/sdrp/README.md](labs/sdrp/README.md) — 코드 5개와 실행 순서
 - [실행 검증 기록](docs/edge-dsp/verification.md) · [Notion 학습 허브](https://app.notion.com/p/3e12eac098bd81569f76efed94daf130)
 
 ## 폴더
@@ -25,6 +26,9 @@ PC가 만든 복소 IQ를 LAN(TCP)으로 Jetson Nano 2GB에 보내고, Jetson CP
 | `labs/edge_dsp/matlab/run_edge_client.m` | MATLAB 클라이언트 (`tcpclient`, R2020b+) | PC |
 | `labs/edge_dsp/matlab/qpsk_ofdm_reference.m` | QPSK·AWGN·OFDM 기준 예제 (네트워크 불필요) | PC |
 | `labs/edge_dsp/tests/test_transport.py` | 서버 통합시험 6개 (`unittest`) | Linux · Jetson |
+| `labs/sdrp/python/` | SDR ICD v1.0 공통 모듈 `sdrp.py` · 모의 보드 `board_sim.py` · 클라이언트 `pc_client.py` | PC · Jetson |
+| `labs/sdrp/cpp/sdrp_rx_fft.cpp` | ICD 수신기, 블록마다 Hann 창 FFT 피크 (C++11, Linux POSIX 소켓) | Jetson · Linux |
+| `labs/sdrp/tests/test_sdrp.py` | 모의 보드 통합시험 9개 (`unittest`) | Linux · Jetson · Windows |
 | `build/`, `output/` | 빌드 산출물 · 실행 결과 (git 제외) | |
 
 ## 빠른 실행 — Jetson 내부 통신
@@ -50,9 +54,11 @@ Jetson의 LAN IPv4로 바꿉니다 (04장). Windows에서는 Python 클라이언
 
 | 환경 | 상태 |
 |---|---|
-| Jetson Nano 2GB, JetPack 4.6.x (Ubuntu 18.04) | 2026-10-30 부팅 복구·첫 설정 완료. 이 코드의 빌드·실행은 아직 |
-| Ubuntu 18.04 Python 3.6.9 (WSL2 — JetPack 4와 같은 배포판) | 2026-10-30 Python 파일 4개 구문 검사 통과, `client.make_frame` 실행 확인. g++ 미설치라 C++ 빌드·통합시험은 미실행 |
-| Linux x86_64, g++ 13.3, Python 3.12 | 2026-10-04 통합시험 6개 · FIR/MUSIC 통과 ([verification.md](docs/edge-dsp/verification.md)) |
+| Jetson Nano 2GB, JetPack 4.6.x (Ubuntu 18.04) | 2026-10-30 부팅 복구·첫 설정 완료. 이 코드(IQ01·ICD)의 빌드·실행은 아직 |
+| Ubuntu 18.04 Python 3.6.9 (WSL2 — JetPack 4와 같은 배포판) | 2026-10-30 Python 파일 4개 구문 검사 통과, `client.make_frame` 실행 확인. 2026-12-01 ICD 통합시험 9개 중 8개 통과·1개 건너뜀(C++ 수신기). g++ 미설치라 C++ 빌드·IQ01 통합시험은 미실행 |
+| Windows 11, Python 3.12.10 (작업 PC) | 2026-12-01 ICD 통합시험 9개 중 8개 통과·1개 건너뜀(C++ 수신기). C++ 서버·수신기는 Linux 전용이라 미빌드 |
+| Linux x86_64, g++ 13.3, Python 3.12 | 2026-10-04 IQ01 통합시험 6개 · FIR/MUSIC 통과 ([verification.md](docs/edge-dsp/verification.md)) |
+| Linux x86_64, g++ 13.3, Python 3.13 (교재 작성 환경) | 2026-11-10 ICD C++ 빌드(`-Werror`)·통합시험 9개 통과, 5 MS/s loopback — Notion 05장 §7의 기록이며 이 PC에서 재실행하지 않음 |
 | MATLAB R2018a (작업 PC) | `qpsk_ofdm_reference.m` 통과. `run_edge_client.m`은 R2018a `tcpclient`에 `ByteOrder` 속성이 없어 그대로는 동작하지 않음 → Python 클라이언트 사용 |
 
 Jetson 준비 메모 (Ubuntu 18.04 apt 후보 버전, 2026-10-30 확인):
@@ -64,4 +70,5 @@ Jetson 준비 메모 (Ubuntu 18.04 apt 후보 버전, 2026-10-30 확인):
 ## Jetson Flow Lab과 코드를 섞지 않기
 
 웹 실습실은 JFL1 20바이트 헤더 · TCP 9000 · 8192 Hz, 이 교재는 IQ01 24바이트 헤더 · TCP 5000 · 첫 실습 48000 Hz입니다.
-사이트 계산기 설정이 이 폴더의 프로그램 인수를 바꾸지 않습니다.
+사이트 계산기 설정이 이 폴더의 프로그램 인수를 바꾸지 않습니다. ICD 실습(`labs/sdrp/`)도 같은 TCP 5000을 쓰지만 헤더가 16바이트이고
+int16 I/Q를 보내는 다른 규약이므로, 한쪽 서버를 끈 뒤 실행하고 클라이언트를 바꿔 쓰지 않습니다.
