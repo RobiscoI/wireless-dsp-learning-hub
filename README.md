@@ -6,7 +6,7 @@ MATLAB으로 무선 신호처리의 원리를 확인하는 24주 트랙과, PC�
 | 트랙 | 폴더 | 무엇을 하나 | 시작 |
 |---|---|---|---|
 | MATLAB 신호처리 | [`matlab/`](matlab/) | FFT·PSD·필터 → QPSK·OFDM → Beamforming·NR → Ray Tracing·ISAC (24주 · 72세션) | [matlab/README.md](matlab/README.md) |
-| PC·Jetson Edge DSP | [`jetson/`](jetson/) | PC IQ 생성 → LAN TCP → Jetson C++ FFT·PSD → PC 검증, 팀 SDR ICD v1.0 실습, 이후 FIR·MUSIC·스트리밍 (교재 00~10장) | [jetson/README.md](jetson/README.md) |
+| PC·Jetson Edge DSP | [`jetson/`](jetson/) | PC IQ 생성 → LAN TCP → Jetson C++ FFT·PSD → PC·MATLAB 검증, 팀 SDR ICD v1.0 실습, 이후 FIR·MUSIC·스트리밍 (교재 00~10장) | [jetson/README.md](jetson/README.md) |
 | 학습 사이트 | [`dist/`](dist/) | 24주 로드맵·72세션 정적 사이트 | [아래](#학습-사이트-dist) |
 
 두 트랙은 서로 기다리지 않습니다. MATLAB만 있을 때는 `matlab/`로 시작하고, Jetson이 준비되면 `jetson/`의 00장부터 진행합니다.
@@ -24,7 +24,7 @@ wireless-dsp-learning-hub/
 ├── jetson/                PC·Jetson Edge DSP 트랙 — 명령은 이 폴더에서 실행
 │   ├── README.md
 │   ├── docs/edge-dsp/     교재 00~10장 원고 · 검증 기록 · 그림
-│   ├── labs/edge_dsp/     IQ01 실습: cpp/ (Jetson 서버) · python/ (클라이언트·심화) · matlab/ · tests/
+│   ├── labs/edge_dsp/     IQ01 실습: cpp/ (Jetson 서버) · python/ (클라이언트·심화) · matlab/ (클라이언트·결과 분석) · tests/
 │   ├── labs/sdrp/         SDR ICD v1.0 실습: python/ (모의 보드·클라이언트) · cpp/ (Jetson 수신기) · tests/
 │   ├── build/             (git 제외) g++ 산출물
 │   └── output/            (git 제외) 실행 결과

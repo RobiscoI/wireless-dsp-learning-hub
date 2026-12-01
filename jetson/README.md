@@ -24,6 +24,7 @@ PC가 만든 복소 IQ를 LAN(TCP)으로 Jetson Nano 2GB에 보내고, Jetson CP
 | `labs/edge_dsp/python/advanced_dsp.py` | 상태 FIR · MUSIC · FFT 공분산 (NumPy) | PC · Jetson |
 | `labs/edge_dsp/python/make_figures.py` | 교재 그림 재생성 (NumPy, Matplotlib 2.2+) | PC |
 | `labs/edge_dsp/matlab/run_edge_client.m` | MATLAB 클라이언트 (`tcpclient`, R2020b+) | PC |
+| `labs/edge_dsp/matlab/analyze_edge_results.m` | 여러 번 실행한 `result.json`·`psd.csv`를 정답과 비교, 그림 3장·`summary.csv` (기본 함수만, 05장 §6) | PC |
 | `labs/edge_dsp/matlab/qpsk_ofdm_reference.m` | QPSK·AWGN·OFDM 기준 예제 (네트워크 불필요) | PC |
 | `labs/edge_dsp/tests/test_transport.py` | 서버 통합시험 6개 (`unittest`) | Linux · Jetson |
 | `labs/sdrp/python/` | SDR ICD v1.0 공통 모듈 `sdrp.py` · 모의 보드 `board_sim.py` · 클라이언트 `pc_client.py` | PC · Jetson |
@@ -49,6 +50,39 @@ python3 labs/edge_dsp/python/client.py --host 127.0.0.1
 
 마지막 줄이 `PASS: frequency, amplitude, power, Parseval`이면 통과입니다. PC↔Jetson은 서버 bind 주소와 `--host`를
 Jetson의 LAN IPv4로 바꿉니다 (04장). Windows에서는 Python 클라이언트를 실행하고 C++ 서버는 Linux·Jetson에서 빌드합니다.
+
+## MATLAB으로 결과 분석 (05장 §6 · Notion 통합 실습 ①)
+
+Jetson이 남긴 결과 파일만 PC로 옮기면 되므로 Jetson과 MATLAB이 동시에 연결되어 있지 않아도 됩니다.
+
+```bash
+# Jetson SSH 창 — 다른 창에서 ./build/edge_server 192.168.0.50 5000 을 먼저 실행해 둔다 (IP는 실제 값으로)
+cd ~/wireless-dsp-learning-hub/jetson
+for i in $(seq -f "%03g" 1 12); do
+  python3 labs/edge_dsp/python/client.py --host 192.168.0.50 --output output/run-$i > /dev/null
+done
+```
+
+```powershell
+# PC PowerShell — PC에 받은 저장소의 jetson 폴더에서. 사용자명과 IP는 실제 Jetson 값으로
+scp -r 사용자명@192.168.0.50:/home/사용자명/wireless-dsp-learning-hub/jetson/output .
+```
+
+```matlab
+% MATLAB R2026b Command Window — 현재 폴더를 저장소의 jetson 폴더로
+addpath('labs/edge_dsp/matlab');
+s = analyze_edge_results('output')   % output/analysis/ 에 psd_compare.png · psd_error.png · timing.png · summary.csv
+```
+
+| 지표 | 합격 기준 |
+|---|---|
+| PSD 최대 오차 (`psd_error.png`) | 1e-8 미만. 정상이면 float 연산 순서 차이 수준(1e-14 이하) |
+| 피크 주파수 | 채널 0 +3000 Hz · 채널 1 −6000 Hz |
+| 평균 전력 | 1 · 0.25 (오차 1e-5 미만) |
+| 처리·왕복 시간 (`timing.png`) | 합격 기준 없음. 표본 수·median·p95를 기록해 다음 실험과 비교 (첫 실행은 warm-up) |
+
+실선(MATLAB 정답)과 점선(Jetson 결과)이 겹치지 않는 곳이 문제입니다. 피크 부호가 뒤집히면 Q 부호·IQ 교환,
+전력이 2배면 단측 PSD 규칙, 진폭이 N배면 FFT 정규화를 먼저 봅니다 (05장 §3).
 
 ## 실행 환경과 확인 범위
 
