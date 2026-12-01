@@ -1,11 +1,14 @@
 # 무선·신호처리 학습 허브 — MATLAB · Jetson
 
 MATLAB으로 무선 신호처리의 원리를 확인하는 24주 트랙과, PC가 만든 IQ를 Jetson Nano 2GB에서 처리하는 Edge DSP 트랙을
-한 저장소에서 나눠 진행합니다. 수업 설명과 학습 기록은 [Notion 학습 허브](https://app.notion.com/p/3e12eac098bd81569f76efed94daf130)가 기준입니다.
+한 저장소에서 나눠 진행합니다. 수업 설명과 학습 기록은 Notion이 기준입니다 —
+[2. 실습 랩 — MATLAB·Jetson](https://app.notion.com/p/3e12eac098bd81569f76efed94daf130) 아래
+[MATLAB 실습](https://app.notion.com/p/41e2eac098bd8161ac28edf972861305) ·
+[Jetson 실습](https://app.notion.com/p/41e2eac098bd816db8afe1782d53b0fa) 두 페이지와, 두 도구를 함께 쓰는 통합 실습.
 
 | 트랙 | 폴더 | 무엇을 하나 | 시작 |
 |---|---|---|---|
-| MATLAB 신호처리 | [`matlab/`](matlab/) | FFT·PSD·필터 → QPSK·OFDM → Beamforming·NR → Ray Tracing·ISAC (24주 · 72세션) | [matlab/README.md](matlab/README.md) |
+| MATLAB 신호처리 | [`matlab/`](matlab/) | FFT·PSD·필터 → QPSK·OFDM → Beamforming·NR → Ray Tracing·ISAC (24주 · 72세션, 기준 MATLAB R2026b) | [matlab/README.md](matlab/README.md) |
 | PC·Jetson Edge DSP | [`jetson/`](jetson/) | PC IQ 생성 → LAN TCP → Jetson C++ FFT·PSD → PC·MATLAB 검증, 팀 SDR ICD v1.0 실습, 이후 FIR·MUSIC·스트리밍 (교재 00~10장) | [jetson/README.md](jetson/README.md) |
 | 학습 사이트 | [`dist/`](dist/) | 24주 로드맵·72세션 정적 사이트 | [아래](#학습-사이트-dist) |
 
@@ -63,6 +66,7 @@ MATLAB과 Agentic AI 기반 DSP, Beamforming, NR 지상망, Ray Tracing, ISAC의
 Notion 학습 허브의 로드맵을 고정 사본으로 옮겼습니다. 자동 발행이나 Notion 동기화는 구현하지 않았습니다. 제목·일정·목표·이론·실습은 `dist/roadmap.json`에서 수정합니다. 개인 학습 기록, 토큰, 실습 출력물은 공개 저장소에 넣지 마세요. 원본 첨부 PDF와 MATLAB 패키지는 재배포하지 않으며 Notion에서 접근합니다.
 
 학습 자료의 MATLAB R2025b Update 1 환경 설명은 원본 기준이며 이 사이트 제작 과정에서 MATLAB 코드를 실행 검증하지 않았습니다. 추가 Toolbox 과정과 교육용 모델을 표준 NR 구현으로 표현하지 마세요. 구 릴리스에서 실행한 결과는 [matlab/README.md](matlab/README.md)에 있습니다.
+2026-11-20부터 Notion의 기준 릴리스는 R2026b입니다. 이 사이트는 고정 사본이므로 R2025b 표기를 바꾸지 않았습니다.
 
 ## Jetson 데이터 흐름 실습 사이트
 

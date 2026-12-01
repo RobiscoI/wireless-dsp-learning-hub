@@ -1,8 +1,12 @@
 # MATLAB 신호처리 트랙 — 24주 · 72세션
 
 FFT·PSD·필터 → QPSK·OFDM → Beamforming·NR → Ray Tracing·ISAC 순서로 진행합니다. NTN은 22주차 참고입니다.
-수업 설명과 학습 기록은 Notion의 [학습 세션](https://app.notion.com/p/3e12eac098bd81dfbcd2db4579c90d17)과
+수업 설명과 학습 기록은 Notion의 [MATLAB 실습 — 24주 신호처리 과정 (R2026b)](https://app.notion.com/p/41e2eac098bd8161ac28edf972861305)과
+그 아래 [학습 세션](https://app.notion.com/p/3e12eac098bd81dfbcd2db4579c90d17) ·
 [24주 로드맵](https://app.notion.com/p/3e12eac098bd81f2bfb0f5a62068a05e)이 기준이고, 이 폴더에는 실행 코드를 둡니다.
+
+**기준 릴리스는 MATLAB R2026b입니다** (Notion 2026-11-20 변경). 워크북 PDF와 실행 ZIP은 2026-10-13에 R2025b 기준으로 만든
+자료라 그 안의 표기는 R2025b 그대로입니다.
 
 ```
 matlab/
@@ -15,7 +19,7 @@ matlab/
 
 ## 1. 처음 한 번: 실습 키트 받기
 
-1. Notion 허브 → 다운로드 → **MATLAB 실행 파일과 검증 예시** (`MATLAB_Wireless_24Week_Workbook_Kit.zip`)를 받습니다.
+1. Notion [MATLAB 실습](https://app.notion.com/p/41e2eac098bd8161ac28edf972861305) → 5. 다운로드 → **실행 ZIP** (`MATLAB_Wireless_24Week_Workbook_Kit.zip`)을 받습니다.
 2. 이 폴더의 `kit/`에 압축을 풉니다. `matlab/kit/practice/W01-S1/`이 생기면 맞습니다.
 3. `kit/`은 git에서 제외됩니다. 원본 PDF·패키지는 이 공개 저장소에 올리지 않습니다.
 
@@ -37,8 +41,11 @@ addpath('C:\Users\<사용자>\Desktop\Project\wireless-dsp-learning-hub\matlab')
 setup_path
 ```
 
-수업은 MATLAB R2025b 기준입니다. `setup_path`는 지금 릴리스에 **없는** 함수만 `compat/`의 대체 함수로 채우고,
-이미 있는 함수는 건드리지 않습니다. R2025b에서는 아무것도 추가하지 않습니다.
+수업은 MATLAB R2026b 기준입니다. `setup_path`는 지금 릴리스에 **없는** 함수만 `compat/`의 대체 함수로 채우고,
+이미 있는 함수는 건드리지 않습니다. **R2026b에서는 `setup_path`가 아무것도 추가하지 않습니다** — 작업 PC의 R2026b Update 1에서 실행하면
+`setup_path: MATLAB 2026b needs no compatibility stand-ins.`가 나오고 `exportgraphics`·`jsonencode`가 내장 함수로 연결됩니다 (2026-12-01 확인).
+대체 함수가 실제로 필요한 것은 R2018a처럼 오래된 릴리스뿐입니다. 다만 아래 §3이 `which('setup_path')`로 저장소 위치를 찾으므로
+`addpath` 줄은 R2026b에서도 실행합니다.
 
 ## 3. 수업 실행
 
@@ -77,11 +84,15 @@ Phased Array System 3.6, Simulink 9.1, MATLAB Coder 4.0 (5G·Antenna Toolbox 없
 - `yline` — 호출 시점의 x 범위에 가로선을 그리고 그 범위를 고정합니다.
 - `sum(x,'all')`이 필요한 코드는 사본에서 `sum(x(:))`로 바꿉니다.
 
-R2025b가 설치된 PC에서는 `setup_path`가 아무것도 바꾸지 않으므로 Notion의 기준값과 그대로 비교할 수 있습니다.
+R2026b에서는 `setup_path`가 아무것도 바꾸지 않습니다 (2026-12-01 확인). 다만 키트의 `example_results/`는 R2025b로 만든 결과이므로,
+R2026b에서 같은 값이 나오는지는 수업마다 직접 비교해 학습 기록에 적습니다. 키트 수업 코드(W01-S1~)의 R2026b 실행은 아직 확인하지 않았습니다.
+기준선 `ofdm_link_demo`의 `sum(x,'all')` 문제는 R2018b부터 해당하지 않습니다.
+
+PC·Jetson 연동 파일(`../jetson/labs/edge_dsp/matlab/`)의 R2026b 실행 기록은 [verification.md](../jetson/docs/edge-dsp/verification.md)에 있습니다.
 
 ## 5. 저장소 규칙
 
 - 공개 저장소입니다. `kit/`(원본), 실행 결과(`results*/`, `comparisons/`, `*.mat`), 개인 학습 기록은 올리지 않습니다.
 - 올리는 것: 내가 수정·작성한 `.m` 코드(`sessions/`), 이 트랙의 도구(`setup_path.m`, `compat/`).
 - 학습 기록(관측값·실패 원인·질문)은 Notion 세션 페이지의 「학습 기록」에 적습니다.
-- PC·Jetson 연동(MATLAB `tcpclient` 클라이언트, QPSK·OFDM 기준 예제)은 [`../jetson/`](../jetson/) 트랙에 있습니다.
+- PC·Jetson 연동(MATLAB `tcpclient` 클라이언트, Jetson 결과 분석 `analyze_edge_results.m`, QPSK·OFDM 기준 예제)은 [`../jetson/`](../jetson/) 트랙에 있습니다.

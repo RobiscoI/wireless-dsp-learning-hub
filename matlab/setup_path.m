@@ -3,7 +3,7 @@ function setup_path()
 %   Run once per MATLAB session (or call it from startup.m):
 %       addpath('<repo>/matlab'); setup_path
 %
-%   The lessons are written for R2025b. On an older release this adds small
+%   The lessons target R2026b (the kit was built on R2025b). On an older release this adds small
 %   stand-ins from compat/ for the functions the lessons call but the release
 %   lacks. Each stand-in folder is added only when the real function is
 %   missing, so nothing is shadowed on a release that already has it.

@@ -1,8 +1,10 @@
 # PC·Jetson Edge DSP 트랙 — 교재 00~10장
 
 PC가 만든 복소 IQ를 LAN(TCP)으로 Jetson Nano 2GB에 보내고, Jetson CPU의 C++ FFT·PSD 결과를 PC에서 정답과 비교합니다.
-이후 상태 FIR·MUSIC·스트리밍·CPU/GPU 설계로 확장합니다. 교재 본문은 Notion 허브의 「Jetson 실습 교재」가 기준이고,
-`docs/edge-dsp/`는 같은 원고의 저장소 사본입니다.
+이후 상태 FIR·MUSIC·스트리밍·CPU/GPU 설계로 확장합니다. 교재 본문은 Notion의
+[Jetson 실습 — Edge DSP 교재와 GPU 트랙](https://app.notion.com/p/41e2eac098bd816db8afe1782d53b0fa)이 기준이고,
+`docs/edge-dsp/`는 같은 원고의 저장소 사본입니다. MATLAB이 정답을 만들고 Jetson 결과를 판정하는 통합 실습은
+[2. 실습 랩 — MATLAB·Jetson](https://app.notion.com/p/3e12eac098bd81569f76efed94daf130)에 있습니다.
 
 **모든 명령은 이 `jetson/` 폴더에서 실행합니다** (`cd wireless-dsp-learning-hub/jetson`).
 교재에 나오는 `labs/edge_dsp/...`, `build/`, `output/` 경로는 모두 이 폴더 기준입니다.
@@ -14,6 +16,10 @@ PC가 만든 복소 IQ를 LAN(TCP)으로 Jetson Nano 2GB에 보내고, Jetson CP
 - 3단계 심화: [07 FIR·공분산·MUSIC](docs/edge-dsp/07-advanced-dsp.md) · [08 스트리밍·성능](docs/edge-dsp/08-streaming-performance.md) · [09 24주 과정 연결](docs/edge-dsp/09-wireless-roadmap.md) · [10 프로젝트 지침](docs/edge-dsp/10-project-rules-sources.md)
 - ICD 실습(팀 SDR ICD v1.0): [labs/sdrp/README.md](labs/sdrp/README.md) — 코드 5개와 실행 순서
 - [실행 검증 기록](docs/edge-dsp/verification.md) · [Notion 학습 허브](https://app.notion.com/p/3e12eac098bd81569f76efed94daf130)
+
+`docs/edge-dsp/` 사본은 2026-10-30 반영본입니다. 그 뒤 Notion에 추가된 절 — 00장 ICD 실습 경로, 01장 §6, 03장 §6(ICD 바이트 규약),
+04장 §8~11(ICD 실습 A·B), 05장 §6(MATLAB 결과 분석)·§7(ICD 검증) — 은 본문을 옮기지 않았습니다. 코드는 아래 표의 파일로 반영했고
+실행 명령은 [labs/sdrp/README.md](labs/sdrp/README.md)와 아래 「MATLAB으로 결과 분석」에 있습니다. 본문은 Notion에서 읽습니다.
 
 ## 폴더
 
@@ -93,7 +99,8 @@ s = analyze_edge_results('output')   % output/analysis/ 에 psd_compare.png · p
 | Windows 11, Python 3.12.10 (작업 PC) | 2026-12-01 ICD 통합시험 9개 중 8개 통과·1개 건너뜀(C++ 수신기). C++ 서버·수신기는 Linux 전용이라 미빌드 |
 | Linux x86_64, g++ 13.3, Python 3.12 | 2026-10-04 IQ01 통합시험 6개 · FIR/MUSIC 통과 ([verification.md](docs/edge-dsp/verification.md)) |
 | Linux x86_64, g++ 13.3, Python 3.13 (교재 작성 환경) | 2026-11-10 ICD C++ 빌드(`-Werror`)·통합시험 9개 통과, 5 MS/s loopback — Notion 05장 §7의 기록이며 이 PC에서 재실행하지 않음 |
-| MATLAB R2018a (작업 PC) | `qpsk_ofdm_reference.m` 통과. `run_edge_client.m`은 R2018a `tcpclient`에 `ByteOrder` 속성이 없어 그대로는 동작하지 않음 → Python 클라이언트 사용 |
+| MATLAB R2026b Update 1 (작업 PC, 기준 릴리스) | 2026-12-01 `qpsk_ofdm_reference.m` 통과. `run_edge_client.m`·`analyze_edge_results.m`·ICD `.cs16` 읽기 코드 실행 통과 — 단 IQ01 상대는 `edge_server`가 아닌 시험용 Python 대역 서버였고 Jetson은 연결하지 않음 ([verification.md](docs/edge-dsp/verification.md)) |
+| MATLAB R2018a (작업 PC) | `qpsk_ofdm_reference.m` 통과. `run_edge_client.m`은 R2018a `tcpclient`에 `ByteOrder` 속성이 없어 그대로는 동작하지 않음 → R2026b 또는 Python 클라이언트 사용 |
 
 Jetson 준비 메모 (Ubuntu 18.04 apt 후보 버전, 2026-10-30 확인):
 

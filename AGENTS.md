@@ -1,7 +1,7 @@
 # Wireless DSP learning project instructions
 
 - Two tracks, kept separate: `matlab/` (24-week MATLAB course) and `jetson/` (PC-Jetson Edge DSP). Run `jetson/` commands from inside `jetson/`; its relative paths (`labs/edge_dsp`, `build/`, `output/`) assume that folder.
-- MATLAB lessons target R2025b. On older releases call `matlab/setup_path`, which adds stand-ins only for missing functions. The Notion workbook kit lives in the git-ignored `matlab/kit/`; never commit it or run outputs.
+- MATLAB lessons target R2026b (Notion baseline since 2026-11-20; the workbook kit itself was built on R2025b). On older releases call `matlab/setup_path`, which adds stand-ins only for missing functions. The Notion workbook kit lives in the git-ignored `matlab/kit/`; never commit it or run outputs.
 - Explain in Korean for a beginner. Connect purpose, assumptions, mathematics, code, execution and validation.
 - Keep the personal Jetson Nano 2GB learning project separate from industrial DF and RF hardware projects.
 - The baseline requires only PC/Linux Jetson over LAN and synthetic IQ. Do not assume extra RF boards.
