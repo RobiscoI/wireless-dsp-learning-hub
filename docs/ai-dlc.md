@@ -7,6 +7,10 @@
 > [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows)의 README와 `docs/guide/` 문서
 > (Getting Started, Workflow Profiles, Scopes and Depth, Install and Lifecycle)를 위 기준일에 읽고 옮긴 것입니다.
 > 새 릴리스에서는 이름·숫자가 바뀔 수 있으니 실행 전에 원문을 다시 확인합니다.
+>
+> **이 저장소에서 실제로 쓰는 흐름은 [workflow.md](workflow.md)(Hub-DLC)입니다** (2026-12-04). AI-DLC를 설치하는 대신
+> 원칙과 장치(범위·깊이, 승인 관문, 질문 파일, 상태 파일, 추적표, 점검 스크립트, 배운 규칙)만 이 저장소 규칙에 맞게 옮겼습니다.
+> 이 문서는 AI-DLC 자체의 설명과, 나중에 설치를 검토할 때의 주의로 남겨 둡니다.
 
 ## 1. 한 줄 요약
 

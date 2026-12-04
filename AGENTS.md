@@ -16,3 +16,4 @@
 - Use one focused change per commit. Review diffs and document test results and untested environments.
 - GitHub source and Notion copies are not automatically synchronized. Update version links when publishing.
 - AI-DLC (awslabs/aidlc-workflows) is documented in `docs/ai-dlc.md` but not installed here. Do not run `aidlc config` in this public repository without the owner's approval: it writes `.claude/`, `aidlc/` audit records and shared-file blocks that are meant to be committed.
+- Large tasks follow Hub-DLC (`docs/workflow.md`), the AI-DLC method adapted without installing it: scope and depth first, experiment spec before code, user approval at every stage gate. Only user messages approve a stage. Work records in `docs/work/<record>/` stay local (git-ignored). Run `python tools/hub_check.py` before committing. Claude Code: `/hub-dlc`, agent roles in `CLAUDE.md`.
