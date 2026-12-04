@@ -22,3 +22,12 @@ matlab/sessions/**/comparisons/
 slprj/
 *.slxc
 .matlab-prefs/
+
+# ---- Hub-DLC work records (docs/workflow.md §7) ----
+# Records hold the user's own words and private learning notes; only the README and templates are public.
+docs/work/*
+!docs/work/README.md
+!docs/work/_template/
+
+# ---- Claude Code personal settings (shared agents/skills/settings.json are committed) ----
+.claude/settings.local.json
